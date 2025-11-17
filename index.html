@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#313647">
+    <title>DojoFinder - Temukan Coach Bela Diri Terbaik</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #313647;
+            --secondary: #0C2B4E;
+            --accent: #FF6B35;
+            --success: #4CAF50;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding-bottom: 70px;
+        }
+        
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 8px 0;
+        }
+        
+        .bottom-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            color: #6c757d;
+        }
+        
+        .bottom-nav-item.active {
+            color: var(--accent);
+        }
+        
+        .bottom-nav-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .coach-card {
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            background: white;
+        }
+        
+        .coach-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        .coach-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .badge-top {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--accent) 0%, #ff8c5a 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+        }
+        
+        .filter-chip {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 4px;
+            border-radius: 25px;
+            border: 2px solid var(--primary);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .filter-chip.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 30px;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 15px;
+            padding: 12px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+        }
+        
+        .modal-content {
+            border-radius: 20px;
+        }
+        
+        .booking-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .fav-btn {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .fav-btn.active {
+            color: #e74c3c;
+        }
+        
+        .chat-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin-bottom: 12px;
+        }
+        
+        .chat-bubble.sent {
+            background: var(--accent);
+            color: white;
+            margin-left: auto;
+        }
+        
+        .chat-bubble.received {
+            background: #f1f3f5;
+            color: #333;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero/Header -->
+    <div class="hero-section" id="hero">
+        <div class="container">
+            <h1 class="mb-2">🥋 DojoFinder</h1>
+            <p class="mb-4">Temukan coach bela diri terbaik untuk perjalanan martial arts Anda</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Cari gaya bela diri, coach, atau lokasi...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <div class="container">
+            <!-- Filter Section -->
+            <div class="mb-4">
+                <h5 class="mb-3">Filter Pencarian</h5>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Jenis Bela Diri</label>
+                    <div id="martialArtsFilter"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Level</label>
+                    <div id="levelFilter"></div>
+                </div>
+            </div>
+
+            <!-- Coach Cards -->
+            <h5 class="mb-3">Coach Terbaik 🌟</h5>
+            <div class="row" id="coachList"></div>
+        </div>
+    </div>
+
+    <!-- Search Page -->
+    <div id="searchPage" class="page">
+        <div class="container mt-4">
+            <h4 class="mb-4">Hasil Pencarian</h4>
+            <div class="row" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="bookingPage" class="page">
+        <div class="container mt-4">
+            <h4 class="mb-4">Booking Saya</h4>
+            <div id="bookingList"></div>
+        </div>
+    </div>
+
+    <!-- Chat Page -->
+    <div id="chatPage" class="page">
+        <div class="container mt-4">
+            <h4 class="mb-4">Pesan</h4>
+            <div id="chatList"></div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profilePage" class="page">
+        <div class="container mt-4">
+            <div class="text-center mb-4">
+                <img src="https://ui-avatars.com/api/?name=User&size=120&background=313647&color=fff" class="rounded-circle mb-3" alt="Profile">
+                <h4>Pengguna Demo</h4>
+                <p class="text-muted">user@dojofinder.com</p>
+            </div>
+            <div class="booking-card">
+                <h5>📊 Statistik</h5>
+                <div class="row text-center mt-3">
+                    <div class="col-4">
+                        <h3 id="totalBookings">0</h3>
+                        <small class="text-muted">Booking</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 id="totalFavorites">0</h3>
+                        <small class="text-muted">Favorit</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 id="totalReviews">0</h3>
+                        <small class="text-muted">Review</small>
+                    </div>
+                </div>
+            </div>
+            <div class="booking-card">
+                <h5>⭐ Coach Favorit</h5>
+                <div id="favoritesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="d-flex">
+            <button class="bottom-nav-item active" onclick="switchPage('homePage')">
+                <div style="font-size: 24px;">🏠</div>
+                <small>Home</small>
+            </button>
+            <button class="bottom-nav-item" onclick="switchPage('searchPage')">
+                <div style="font-size: 24px;">🔍</div>
+                <small>Cari</small>
+            </button>
+            <button class="bottom-nav-item" onclick="switchPage('bookingPage')">
+                <div style="font-size: 24px; position: relative;">
+                    📅
+                    <span class="notification-badge" id="bookingBadge" style="display: none;">0</span>
+                </div>
+                <small>Booking</small>
+            </button>
+            <button class="bottom-nav-item" onclick="switchPage('chatPage')">
+                <div style="font-size: 24px; position: relative;">
+                    💬
+                    <span class="notification-badge" id="chatBadge" style="display: none;">0</span>
+                </div>
+                <small>Pesan</small>
+            </button>
+            <button class="bottom-nav-item" onclick="switchPage('profilePage')">
+                <div style="font-size: 24px;">👤</div>
+                <small>Profil</small>
+            </button>
+        </div>
+    </div>
+
+    <!-- Coach Detail Modal -->
+    <div class="modal fade" id="coachModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Detail Coach</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="coachModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Booking Sesi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="bookingModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Detail Modal -->
+    <div class="modal fade" id="chatDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="chatModalTitle">Chat</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="chatModalBody" style="min-height: 400px; max-height: 500px; overflow-y: auto;">
+                    <div id="chatMessages"></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="chatMessageInput" placeholder="Ketik pesan...">
+                        <button class="btn btn-primary-custom" onclick="sendMessage()">Kirim</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data Coach
+        const coaches = [
+            {
+                id: 1,
+                name: "Sensei Budi Hartono",
+                martial_art: "Karate",
+                level: ["Pemula", "Menengah", "Mahir"],
+                rating: 4.9,
+                reviews: 127,
+                price: 150000,
+                location: "Yogyakarta",
+                experience: "15 tahun",
+                certification: "Black Belt 5th Dan, Instructor License",
+                language: ["Indonesia", "Jepang"],
+                description: "Ahli karate Shotokan dengan pengalaman mengajar internasional. Fokus pada teknik dasar yang kuat dan mental discipline.",
+                image: "https://ui-avatars.com/api/?name=Budi+Hartono&size=400&background=313647&color=fff",
+                top: true,
+                available: ["Senin 16:00", "Rabu 16:00", "Jumat 16:00"],
+                mode: ["Online", "Offline"]
+            },
+            {
+                id: 2,
+                name: "Coach Sarah Anderson",
+                martial_art: "Muay Thai",
+                level: ["Pemula", "Menengah"],
+                rating: 4.8,
+                reviews: 93,
+                price: 175000,
+                location: "Jakarta",
+                experience: "10 tahun",
+                certification: "Professional Fighter, Certified Trainer",
+                language: ["Indonesia", "Inggris"],
+                description: "Mantan atlet Muay Thai profesional. Mengajarkan teknik striking yang efektif dan conditioning yang intensif.",
+                image: "https://ui-avatars.com/api/?name=Sarah+Anderson&size=400&background=0C2B4E&color=fff",
+                top: true,
+                available: ["Selasa 17:00", "Kamis 17:00", "Sabtu 10:00"],
+                mode: ["Online", "Offline"]
+            },
+            {
+                id: 3,
+                name: "Master Dwi Prasetyo",
+                martial_art: "Pencak Silat",
+                level: ["Pemula", "Menengah", "Mahir"],
+                rating: 4.9,
+                reviews: 156,
+                price: 120000,
+                location: "Yogyakarta",
+                experience: "20 tahun",
+                certification: "Master Pesilat, National Champion",
+                language: ["Indonesia"],
+                description: "Ahli Pencak Silat tradisional dengan berbagai prestasi nasional. Mengajarkan filosofi dan teknik bela diri nusantara.",
+                image: "https://ui-avatars.com/api/?name=Dwi+Prasetyo&size=400&background=FF6B35&color=fff",
+                top: true,
+                available: ["Senin 18:00", "Rabu 18:00", "Jumat 18:00"],
+                mode: ["Offline"]
+            },
+            {
+                id: 4,
+                name: "Coach Mike Chen",
+                martial_art: "Brazilian Jiu-Jitsu",
+                level: ["Pemula", "Menengah"],
+                rating: 4.7,
+                reviews: 84,
+                price: 200000,
+                location: "Bandung",
+                experience: "12 tahun",
+                certification: "Black Belt, IBJJF Certified",
+                language: ["Indonesia", "Inggris", "Mandarin"],
+                description: "Spesialis ground fighting dan submission grappling. Pendekatan teknis dengan fokus pada leverage dan positioning.",
+                image: "https://ui-avatars.com/api/?name=Mike+Chen&size=400&background=313647&color=fff",
+                top: false,
+                available: ["Rabu 19:00", "Jumat 19:00", "Minggu 14:00"],
+                mode: ["Online", "Offline"]
+            },
+            {
+                id: 5,
+                name: "Coach Rina Putri",
+                martial_art: "Taekwondo",
+                level: ["Pemula", "Menengah"],
+                rating: 4.8,
+                reviews: 98,
+                price: 140000,
+                location: "Surabaya",
+                experience: "8 tahun",
+                certification: "Black Belt 3rd Dan, Kids Instructor",
+                language: ["Indonesia"],
+                description: "Spesialis mengajar anak-anak dan remaja. Fokus pada kicking techniques dan pengembangan karakter.",
+                image: "https://ui-avatars.com/api/?name=Rina+Putri&size=400&background=4CAF50&color=fff",
+                top: false,
+                available: ["Selasa 16:00", "Kamis 16:00", "Sabtu 09:00"],
+                mode: ["Online", "Offline"]
+            },
+            {
+                id: 6,
+                name: "Coach Alex Tanaka",
+                martial_art: "Judo",
+                level: ["Menengah", "Mahir"],
+                rating: 4.9,
+                reviews: 112,
+                price: 180000,
+                location: "Jakarta",
+                experience: "18 tahun",
+                certification: "Black Belt 4th Dan, Olympic Coach",
+                language: ["Indonesia", "Jepang", "Inggris"],
+                description: "Mantan atlet Olimpiade dengan expertise dalam throwing techniques. Mengajarkan strategi kompetisi tingkat tinggi.",
+                image: "https://ui-avatars.com/api/?name=Alex+Tanaka&size=400&background=0C2B4E&color=fff",
+                top: true,
+                available: ["Senin 17:00", "Rabu 17:00", "Sabtu 11:00"],
+                mode: ["Offline"]
+            }
+        ];
+
+        // State Management
+        let state = {
+            favorites: JSON.parse(localStorage.getItem('favorites') || '[]'),
+            bookings: JSON.parse(localStorage.getItem('bookings') || '[]'),
+            chats: JSON.parse(localStorage.getItem('chats') || '[]'),
+            filters: {
+                martial_art: '',
+                level: '',
+                search: ''
+            }
+        };
+
+        // Initialize App
+        function initApp() {
+            renderFilters();
+            renderCoaches();
+            updateStats();
+            registerServiceWorker();
+            createManifest();
+        }
+
+        // Service Worker Registration
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', (e) => {
+                        e.waitUntil(
+                            caches.open('dojofinder-v1').then((cache) => {
+                                return cache.addAll([
+                                    '/',
+                                    'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
+                                    'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js',
+                                    'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'
+                                ]);
+                            })
+                        );
+                    });
+
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(
+                            caches.match(e.request).then((response) => {
+                                return response || fetch(e.request);
+                            })
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl).then(() => {
+                    console.log('Service Worker registered');
+                });
+            }
+        }
+
+        // Create Manifest
+        function createManifest() {
+            const manifest = {
+                name: "DojoFinder - Temukan Coach Bela Diri",
+                short_name: "DojoFinder",
+                description: "Aplikasi untuk menemukan dan memesan coach bela diri terbaik",
+                start_url: "/",
+                display: "standalone",
+                background_color: "#313647",
+                theme_color: "#313647",
+                icons: [
+                    {
+                        src: "https://ui-avatars.com/api/?name=DF&size=192&background=FF6B35&color=fff&bold=true",
+                        sizes: "192x192",
+                        type: "image/png"
+                    },
+                    {
+                        src: "https://ui-avatars.com/api/?name=DF&size=512&background=FF6B35&color=fff&bold=true",
+                        sizes: "512x512",
+                        type: "image/png"
+                    }
+                ]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(manifestBlob);
+            document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
+        }
+
+        // Render Filters
+        function renderFilters() {
+            const martialArts = [...new Set(coaches.map(c => c.martial_art))];
+            const levels = ["Pemula", "Menengah", "Mahir"];
+
+            document.getElementById('martialArtsFilter').innerHTML = martialArts.map(ma => 
+                `<span class="filter-chip" onclick="setFilter('martial_art', '${ma}')">${ma}</span>`
+            ).join('');
+
+            document.getElementById('levelFilter').innerHTML = levels.map(l => 
+                `<span class="filter-chip" onclick="setFilter('level', '${l}')">${l}</span>`
+            ).join('');
+        }
+
+        // Set Filter
+        function setFilter(type, value) {
+            if (state.filters[type] === value) {
+                state.filters[type] = '';
+            } else {
+                state.filters[type] = value;
+            }
+            
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            
+            if (state.filters[type]) {
+                event.target.classList.add('active');
+            }
+            
+            renderCoaches();
+        }
+
+        // Filter Coaches
+        function filterCoaches() {
+            return coaches.filter(coach => {
+                const matchMartialArt = !state.filters.martial_art || coach.martial_art === state.filters.martial_art;
+                const matchLevel = !state.filters.level || coach.level.includes(state.filters.level);
+                const matchSearch = !state.filters.search || 
+                    coach.name.toLowerCase().includes(state.filters.search.toLowerCase()) ||
+                    coach.martial_art.toLowerCase().includes(state.filters.search.toLowerCase()) ||
+                    coach.location.toLowerCase().includes(state.filters.search.toLowerCase());
+                
+                return matchMartialArt && matchLevel && matchSearch;
+            });
+        }
+
+        // Render Coaches
+        function renderCoaches() {
+            const filteredCoaches = filterCoaches();
+            const container = document.getElementById('coachList');
+            
+            container.innerHTML = filteredCoaches.map(coach => `
+                <div class="col-md-4 mb-4">
+                    <div class="coach-card position-relative">
+                        ${coach.top ? '<div class="badge-top">⭐ TOP</div>' : ''}
+                        <button class="fav-btn ${state.favorites.includes(coach.id) ? 'active' : ''}" onclick="toggleFavorite(${coach.id}, event)">
+                            ${state.favorites.includes(coach.id) ? '❤️' : '🤍'}
+                        </button>
+                        <img src="${coach.image}" class="coach-img" alt="${coach.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${coach.name}</h5>
+                            <p class="text-muted mb-2">${coach.martial_art} • ${coach.location}</p>
+                            <div class="rating-stars mb-2">
+                                ${'⭐'.repeat(Math.floor(coach.rating))} ${coach.rating} (${coach.reviews})
+                            </div>
+                            <p class="mb-2"><strong>Rp ${coach.price.toLocaleString()}</strong>/sesi</p>
+                            <button class="btn btn-primary-custom w-100" onclick="showCoachDetail(${coach.id})">
+                                Lihat Profil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle Favorite
+        function toggleFavorite(coachId, event) {
+            event.stopPropagation();
+            const index = state.favorites.indexOf(coachId);
+            
+            if (index > -1) {
+                state.favorites.splice(index, 1);
+            } else {
+                state.favorites.push(coachId);
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(state.favorites));
+            renderCoaches();
+            updateStats();
+        }
+
+        // Show Coach Detail
+        function showCoachDetail(coachId) {
+            const coach = coaches.find(c => c.id === coachId);
+            const modal = new bootstrap.Modal(document.getElementById('coachModal'));
+            
+            document.getElementById('coachModalBody').innerHTML = `
+                <div class="text-center mb-4">
+                    <img src="${coach.image}" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;" alt="${coach.name}">
+                    <h4>${coach.name}</h4>
+                    <p class="text-muted">${coach.martial_art}</p>
+                    <div class="rating-stars mb-2">
+                        ${'⭐'.repeat(Math.floor(coach.rating))} ${coach.rating} (${coach.reviews} reviews)
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>📍 Lokasi</h6>
+                    <p>${coach.location}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>💼 Pengalaman</h6>
+                    <p>${coach.experience}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>🏆 Sertifikasi</h6>
+                    <p>${coach.certification}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>🗣️ Bahasa</h6>
+                    <p>${coach.language.join(', ')}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>📊 Level yang Diajarkan</h6>
+                    <p>${coach.level.join(', ')}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>📅 Jadwal Tersedia</h6>
+                    <p>${coach.available.join(', ')}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>💻 Mode</h6>
+                    <p>${coach.mode.join(', ')}</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h6>📝 Deskripsi</h6>
+                    <p>${coach.description}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>💰 Harga</h6>
+                    <h4 class="text-primary">Rp ${coach.price.toLocaleString()}/sesi</h4>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary-custom" onclick="showBookingModal(${coach.id})">
+                        📅 Book Sekarang
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="openChat(${coach.id})">
+                        💬 Chat dengan Coach
+                    </button>
+                </div>
+            `;
+            
+            modal.show();
+        }
+
+        // Show Booking Modal
+        function showBookingModal(coachId) {
+            const coach = coaches.find(c => c.id === coachId);
+            const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+            
+            document.getElementById('bookingModalBody').innerHTML = `
+                <div class="mb-3">
+                    <h6>${coach.name}</h6>
+                    <p class="text-muted">${coach.martial_art}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Pilih Mode</label>
+                    <select class="form-select" id="bookingMode">
+                        ${coach.mode.map(m => `<option value="${m}">${m}</option>`).join('')}
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Pilih Jadwal</label>
+                    <select class="form-select" id="bookingSchedule">
+                        ${coach.available.map(s => `<option value="${s}">${s}</option>`).join('')}
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Pilih Paket</label>
+                    <select class="form-select" id="bookingPackage">
+                        <option value="trial">Trial (1x) - Rp ${coach.price.toLocaleString()}</option>
+                        <option value="monthly">Bulanan (8x) - Rp ${(coach.price * 8 * 0.9).toLocaleString()} (hemat 10%)</option>
+                        <option value="intensive">Intensif (12x) - Rp ${(coach.price * 12 * 0.85).toLocaleString()} (hemat 15%)</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Tanggal Mulai</label>
+                    <input type="date" class="form-control" id="bookingDate" min="${new Date().toISOString().split('T')[0]}">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Catatan (opsional)</label>
+                    <textarea class="form-control" id="bookingNotes" rows="3" placeholder="Tulis catatan atau pertanyaan khusus..."></textarea>
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>💳 Metode Pembayaran:</strong><br>
+                    Transfer Bank, E-Wallet (GoPay, OVO, Dana), Kartu Kredit
+                </div>
+                
+                <button class="btn btn-primary-custom w-100" onclick="confirmBooking(${coach.id})">
+                    Konfirmasi & Bayar
+                </button>
+            `;
+            
+            modal.show();
+        }
+
+        // Confirm Booking
+        function confirmBooking(coachId) {
+            const coach = coaches.find(c => c.id === coachId);
+            const mode = document.getElementById('bookingMode').value;
+            const schedule = document.getElementById('bookingSchedule').value;
+            const packageType = document.getElementById('bookingPackage').value;
+            const date = document.getElementById('bookingDate').value;
+            const notes = document.getElementById('bookingNotes').value;
+            
+            if (!date) {
+                alert('Silakan pilih tanggal mulai!');
+                return;
+            }
+            
+            const booking = {
+                id: Date.now(),
+                coachId: coachId,
+                coachName: coach.name,
+                martialArt: coach.martial_art,
+                mode: mode,
+                schedule: schedule,
+                package: packageType,
+                date: date,
+                notes: notes,
+                status: 'confirmed',
+                createdAt: new Date().toISOString()
+            };
+            
+            state.bookings.push(booking);
+            localStorage.setItem('bookings', JSON.stringify(state.bookings));
+            
+            bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+            bootstrap.Modal.getInstance(document.getElementById('coachModal')).hide();
+            
+            alert('🎉 Booking berhasil! Anda akan menerima konfirmasi melalui email dan notifikasi 1 jam sebelum sesi dimulai.');
+            
+            switchPage('bookingPage');
+            renderBookings();
+            updateStats();
+        }
+
+        // Render Bookings
+        function renderBookings() {
+            const container = document.getElementById('bookingList');
+            
+            if (state.bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <div style="font-size: 64px; opacity: 0.3;">📅</div>
+                        <h5 class="mt-3 text-muted">Belum ada booking</h5>
+                        <p class="text-muted">Mulai booking coach favorit Anda!</p>
+                        <button class="btn btn-primary-custom mt-3" onclick="switchPage('homePage')">
+                            Cari Coach
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = state.bookings.map(booking => {
+                const coach = coaches.find(c => c.id === booking.coachId);
+                return `
+                    <div class="booking-card">
+                        <div class="d-flex align-items-start">
+                            <img src="${coach.image}" style="width: 60px; height: 60px; border-radius: 12px; object-fit: cover;" alt="${booking.coachName}">
+                            <div class="ms-3 flex-grow-1">
+                                <h6 class="mb-1">${booking.coachName}</h6>
+                                <p class="text-muted mb-2 small">${booking.martialArt}</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-primary">${booking.mode}</span>
+                                    <span class="badge bg-info">${booking.package}</span>
+                                </div>
+                                <p class="mb-1 small">📅 ${new Date(booking.date).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                                <p class="mb-1 small">⏰ ${booking.schedule}</p>
+                                ${booking.notes ? `<p class="mb-1 small text-muted">📝 ${booking.notes}</p>` : ''}
+                                <span class="badge bg-success mt-2">✓ ${booking.status === 'confirmed' ? 'Dikonfirmasi' : 'Selesai'}</span>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-danger" onclick="cancelBooking(${booking.id})">
+                                    Batal
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn-sm btn-primary-custom me-2" onclick="openChat(${booking.coachId})">
+                                💬 Chat
+                            </button>
+                            <button class="btn btn-sm btn-outline-primary" onclick="showReviewModal(${booking.id})">
+                                ⭐ Review
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            updateBadge('bookingBadge', state.bookings.length);
+        }
+
+        // Cancel Booking
+        function cancelBooking(bookingId) {
+            if (confirm('Apakah Anda yakin ingin membatalkan booking ini?')) {
+                state.bookings = state.bookings.filter(b => b.id !== bookingId);
+                localStorage.setItem('bookings', JSON.stringify(state.bookings));
+                renderBookings();
+                updateStats();
+            }
+        }
+
+        // Show Review Modal
+        function showReviewModal(bookingId) {
+            const booking = state.bookings.find(b => b.id === bookingId);
+            const modalHtml = `
+                <div class="modal fade" id="reviewModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header border-0">
+                                <h5 class="modal-title">Review ${booking.coachName}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Rating</label>
+                                    <div class="rating-input">
+                                        ${[5,4,3,2,1].map(r => `
+                                            <input type="radio" name="rating" value="${r}" id="star${r}">
+                                            <label for="star${r}">⭐</label>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Review Anda</label>
+                                    <textarea class="form-control" id="reviewText" rows="4" placeholder="Bagikan pengalaman Anda..."></textarea>
+                                </div>
+                                <button class="btn btn-primary-custom w-100" onclick="submitReview(${bookingId})">
+                                    Kirim Review
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            const modal = new bootstrap.Modal(document.getElementById('reviewModal'));
+            modal.show();
+            
+            document.getElementById('reviewModal').addEventListener('hidden.bs.modal', function() {
+                this.remove();
+            });
+        }
+
+        // Submit Review
+        function submitReview(bookingId) {
+            const rating = document.querySelector('input[name="rating"]:checked');
+            const text = document.getElementById('reviewText').value;
+            
+            if (!rating || !text) {
+                alert('Silakan berikan rating dan review!');
+                return;
+            }
+            
+            alert('✓ Terima kasih! Review Anda telah dikirim.');
+            bootstrap.Modal.getInstance(document.getElementById('reviewModal')).hide();
+        }
+
+        // Open Chat
+        function openChat(coachId) {
+            const coach = coaches.find(c => c.id === coachId);
+            
+            if (!state.chats.find(c => c.coachId === coachId)) {
+                state.chats.push({
+                    coachId: coachId,
+                    coachName: coach.name,
+                    messages: []
+                });
+                localStorage.setItem('chats', JSON.stringify(state.chats));
+            }
+            
+            renderChatDetail(coachId);
+            
+            const modals = document.querySelectorAll('.modal.show');
+            modals.forEach(m => bootstrap.Modal.getInstance(m)?.hide());
+            
+            const modal = new bootstrap.Modal(document.getElementById('chatDetailModal'));
+            modal.show();
+        }
+
+        // Render Chat Detail
+        function renderChatDetail(coachId) {
+            const coach = coaches.find(c => c.id === coachId);
+            const chat = state.chats.find(c => c.coachId === coachId);
+            
+            document.getElementById('chatModalTitle').textContent = coach.name;
+            
+            const messagesHtml = chat.messages.length === 0 
+                ? '<div class="text-center text-muted py-5">Mulai percakapan dengan coach Anda!</div>'
+                : chat.messages.map(msg => `
+                    <div class="d-flex ${msg.sender === 'user' ? 'justify-content-end' : ''}">
+                        <div class="chat-bubble ${msg.sender === 'user' ? 'sent' : 'received'}">
+                            ${msg.text}
+                            <div class="small mt-1" style="opacity: 0.7;">${new Date(msg.timestamp).toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'})}</div>
+                        </div>
+                    </div>
+                `).join('');
+            
+            document.getElementById('chatMessages').innerHTML = messagesHtml;
+            document.getElementById('chatMessageInput').setAttribute('data-coach-id', coachId);
+            
+            const chatBody = document.getElementById('chatModalBody');
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Send Message
+        function sendMessage() {
+            const input = document.getElementById('chatMessageInput');
+            const coachId = parseInt(input.getAttribute('data-coach-id'));
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            const chat = state.chats.find(c => c.coachId === coachId);
+            
+            chat.messages.push({
+                sender: 'user',
+                text: text,
+                timestamp: new Date().toISOString()
+            });
+            
+            input.value = '';
+            localStorage.setItem('chats', JSON.stringify(state.chats));
+            renderChatDetail(coachId);
+            
+            setTimeout(() => {
+                chat.messages.push({
+                    sender: 'coach',
+                    text: 'Terima kasih atas pesannya! Saya akan segera merespons. 👍',
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('chats', JSON.stringify(state.chats));
+                renderChatDetail(coachId);
+            }, 1500);
+        }
+
+        // Render Chat List
+        function renderChatList() {
+            const container = document.getElementById('chatList');
+            
+            if (state.chats.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <div style="font-size: 64px; opacity: 0.3;">💬</div>
+                        <h5 class="mt-3 text-muted">Belum ada chat</h5>
+                        <p class="text-muted">Mulai chat dengan coach Anda!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = state.chats.map(chat => {
+                const coach = coaches.find(c => c.id === chat.coachId);
+                const lastMessage = chat.messages[chat.messages.length - 1];
+                
+                return `
+                    <div class="booking-card" onclick="openChat(${chat.coachId})" style="cursor: pointer;">
+                        <div class="d-flex align-items-center">
+                            <img src="${coach.image}" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" alt="${chat.coachName}">
+                            <div class="ms-3 flex-grow-1">
+                                <h6 class="mb-1">${chat.coachName}</h6>
+                                ${lastMessage ? `
+                                    <p class="text-muted mb-0 small">${lastMessage.sender === 'user' ? 'Anda: ' : ''}${lastMessage.text.substring(0, 50)}${lastMessage.text.length > 50 ? '...' : ''}</p>
+                                ` : '<p class="text-muted mb-0 small">Belum ada pesan</p>'}
+                            </div>
+                            <div class="text-end">
+                                ${lastMessage ? `<small class="text-muted">${new Date(lastMessage.timestamp).toLocaleDateString('id-ID', {day: '2-digit', month: '2-digit'})}</small>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            updateBadge('chatBadge', state.chats.length);
+        }
+
+        // Render Favorites
+        function renderFavorites() {
+            const container = document.getElementById('favoritesList');
+            
+            if (state.favorites.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center py-3">Belum ada coach favorit</p>';
+                return;
+            }
+            
+            const favoriteCoaches = coaches.filter(c => state.favorites.includes(c.id));
+            
+            container.innerHTML = favoriteCoaches.map(coach => `
+                <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                    <img src="${coach.image}" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" alt="${coach.name}">
+                    <div class="ms-3 flex-grow-1">
+                        <h6 class="mb-0">${coach.name}</h6>
+                        <small class="text-muted">${coach.martial_art}</small>
+                    </div>
+                    <button class="btn btn-sm btn-primary-custom" onclick="showCoachDetail(${coach.id})">
+                        Lihat
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Update Stats
+        function updateStats() {
+            document.getElementById('totalBookings').textContent = state.bookings.length;
+            document.getElementById('totalFavorites').textContent = state.favorites.length;
+            document.getElementById('totalReviews').textContent = '0'; // Placeholder
+            renderFavorites();
+        }
+
+        // Update Badge
+        function updateBadge(badgeId, count) {
+            const badge = document.getElementById(badgeId);
+            if (count > 0) {
+                badge.textContent = count;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Switch Page
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.bottom-nav-item').classList.add('active');
+            
+            if (pageId === 'bookingPage') {
+                renderBookings();
+            } else if (pageId === 'chatPage') {
+                renderChatList();
+            } else if (pageId === 'profilePage') {
+                updateStats();
+            } else if (pageId === 'searchPage') {
+                renderSearchResults();
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Search Input
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            state.filters.search = e.target.value;
+            renderCoaches();
+            if (e.target.value) {
+                renderSearchResults();
+            }
+        });
+
+        // Render Search Results
+        function renderSearchResults() {
+            const filteredCoaches = filterCoaches();
+            const container = document.getElementById('searchResults');
+            
+            if (filteredCoaches.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <div style="font-size: 64px; opacity: 0.3;">🔍</div>
+                        <h5 class="mt-3 text-muted">Tidak ada hasil</h5>
+                        <p class="text-muted">Coba kata kunci lain</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredCoaches.map(coach => `
+                <div class="col-md-4 mb-4">
+                    <div class="coach-card position-relative">
+                        ${coach.top ? '<div class="badge-top">⭐ TOP</div>' : ''}
+                        <button class="fav-btn ${state.favorites.includes(coach.id) ? 'active' : ''}" onclick="toggleFavorite(${coach.id}, event)">
+                            ${state.favorites.includes(coach.id) ? '❤️' : '🤍'}
+                        </button>
+                        <img src="${coach.image}" class="coach-img" alt="${coach.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${coach.name}</h5>
+                            <p class="text-muted mb-2">${coach.martial_art} • ${coach.location}</p>
+                            <div class="rating-stars mb-2">
+                                ${'⭐'.repeat(Math.floor(coach.rating))} ${coach.rating} (${coach.reviews})
+                            </div>
+                            <p class="mb-2"><strong>Rp ${coach.price.toLocaleString()}</strong>/sesi</p>
+                            <button class="btn btn-primary-custom w-100" onclick="showCoachDetail(${coach.id})">
+                                Lihat Profil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Enter key for chat
+        document.getElementById('chatMessageInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>
